@@ -15,7 +15,8 @@
         "plugin:react-hooks/recommended"
       ],
       "parserOptions": {
-        "project": "./tsconfig.json"
+        "project": "./tsconfig.json",
+        "sourceType": "module"
       },
       "rules": {
         "react/react-in-jsx-scope": "off"

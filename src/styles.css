@@ -1,3 +1,69 @@
+
+@import "tailwindcss";
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* 2. The Container */
+.icon-wrapper-inside {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background-color: #f3f4f6;
+  cursor: pointer;
+}
+
+/* 3. The Animated Border Layer */
+.icon-wrapper-inside::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  
+  /* Animation Logic */
+  --angle: 0deg;
+  background: conic-gradient(#3b82f6 var(--angle), transparent 0deg);
+  
+  /* Mask Logic: Inner circle cut-out */
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #fff calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #fff calc(100% - 3px));
+  
+  /* Smooth Transition */
+  transition: --angle 0.6s ease-out;
+  z-index: 1; /* Sits below the image */
+}
+
+/* 4. Trigger Animation on Hover */
+.icon-wrapper:hover .icon-wrapper-inside::before {
+  --angle: 360deg;
+}
+.icon-wrapper:hover img {
+  background-color: #3b82f6;
+}
+/* --- NEW: Trigger Icon Color Change --- */
+/* We target the SVG, not the IMG */
+.icon-wrapper:hover {
+  color: #3b82f6; /* This turns the SVG blue because of currentColor */
+}
+
+/* Ensure SVG sits above the border */
+.icon-wrapper svg {
+  z-index: 2;
+  /* width/height is already handled in your JSX, but you can force it here if needed */
+}
+
+
 body {
   display: block;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Prevents double scrollbars */
 }

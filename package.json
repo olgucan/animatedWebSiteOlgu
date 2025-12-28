@@ -16,8 +16,12 @@
     "lint:typescript": "tsc --noEmit"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.1.18",
+    "lucide-react": "^0.562.0",
+    "motion": "^12.23.26",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
     "@types/react": "^18.2.17",
@@ -36,6 +40,6 @@
     "stylelint-config-clean-order": "^5.0.1",
     "stylelint-config-standard": "^34.0.0",
     "typescript": "^5.1.6",
-    "vite": "^4.4.7"
+    "vite": "^7.3.0"
   }
 }
